@@ -1312,5 +1312,65 @@ const NEWS_DONE = "You're on the waitlist. I'll email you the walkthrough as soo
 });
 })();
 </script>
+<style>
+  #testHelper { position: fixed; right: max(12px, env(safe-area-inset-right)); bottom: max(12px, env(safe-area-inset-bottom)); z-index: 50; width: 220px; padding: 12px; border-radius: 12px; background: #2a2420; color: #fcf5e5; font: 12.5px/1.4 "Geist", system-ui, sans-serif; box-shadow: 0 12px 30px -12px rgba(0,0,0,.5); }
+  #testHelper b { display: block; font-size: 11px; letter-spacing: .12em; text-transform: uppercase; color: #dc7d5c; margin-bottom: 6px; }
+  #testHelper select, #testHelper button { width: 100%; margin-top: 6px; font: inherit; padding: 6px 8px; border-radius: 8px; border: 1px solid #6c6157; background: #fcf5e5; color: #2a2420; }
+  #testHelper button { cursor: pointer; background: #dc7d5c; border-color: #dc7d5c; color: #1b1814; font-weight: 600; }
+  #testHelper p { margin: 6px 0 0; color: #b3a795; font-size: 11.5px; }
+</style>
+<div id="testHelper" role="region" aria-label="Demo helper">
+  <b>Demo helper</b>
+  Everything is prefilled with sample answers for Sloan's Lake Roofing.
+  <select id="thStep" aria-label="Jump to step"></select>
+  <button type="button" id="thGo">Go to step</button>
+  <p>Only in this demo.</p>
+</div>
+<script>
+window.addEventListener("load", () => setTimeout(async () => {
+  const $ = id => document.getElementById(id); const wait = ms => new Promise(r => setTimeout(r, ms));
+  const set = (id, v) => { const el = $(id); el.value = v; el.dispatchEvent(new Event("input", { bubbles: true })); el.dispatchEvent(new Event("change", { bubbles: true })); };
+  const pick = (n, v) => { const el = document.querySelector(`input[name="${n}"][value="${v}"]`); if (!el) return; el.checked = true; el.dispatchEvent(new Event("change", { bubbles: true })); };
+  const panes = [...document.querySelectorAll(".pane")];
+  const cur = () => panes.findIndex(p => !p.hidden);
+  // Fill everything
+  $("startBtn").click(); await wait(50);
+  set("name", "Maya Castillo"); set("company", "Sloan's Lake Roofing Co"); set("website", "sloanslakeroofing.com");
+  $("role").value = "Content manager"; $("role").dispatchEvent(new Event("change", { bubbles: true }));
+  set("sells", "Residential roof replacement and repair");
+  $("addB2C") && $("b2cRows").children.length < 3 && $("addB2C").click();
+  set("cWho0", "First-time homeowners"); set("cMoment0", "just bought a house with an old roof");
+  set("cWho1", "Homeowners after a storm"); set("cMoment1", "dealing with an insurance claim");
+  set("cWho2", "Landlords with a few rentals"); set("cMoment2", "a tenant just reported a leak");
+  set("category", "roof replacement"); set("place", "Denver");
+  ["how long does a roof replacement take", "will insurance cover hail damage", "metal roof vs asphalt shingles", "who fixes a roof leak fast for a rental", "how much does a new roof cost"].forEach((q, i) => set("problem" + i, q));
+  const who = ["0", "1", "0", "2", ""]; who.forEach((v, i) => { const s = $("seg" + i); if (s) { s.value = v; s.dispatchEvent(new Event("change", { bubbles: true })); } });
+  ["3+", "3+", "3+", "3+", "3+"].forEach((v, i) => pick("threads" + i, v));
+  set("community_found", "r/Roofing, r/HomeImprovement"); set("community_local", "r/Denver");
+  pick("forums_block", "yes"); pick("forum_sites", "Reddit"); pick("forum_sites", "Quora");
+  set("goal", "Figure out where homeowners research roofers before they call anyone");
+  set("email", "maya@sloanslakeroofing.com"); $("consent").checked = true;
+  // Jump helper: walk forward/back through the real buttons so every screen's setup runs
+  async function go(target) {
+    for (let n = 0; n < 30 && cur() !== target; n++) { (cur() < target ? $("nextBtn") : $("backBtn")).click(); await wait(30); }
+    window.scrollTo({ top: 0 });
+  }
+  panes.forEach((p, i) => { const o = document.createElement("option"); o.value = i; o.textContent = `${i + 1}. ${p.querySelector("h2")?.textContent.replace(/\s+/g, " ").trim()}`; $("thStep").append(o); });
+  { const o = document.createElement("option"); o.value = "result"; o.textContent = `${panes.length + 1}. Result page`; $("thStep").append(o); }
+  // Sample AI sources; any question left unticked on the AI step gets these when Continue is pressed,
+  // so one question can be checked live in a session and the rest fill in.
+  const picks = [["youtube", "reviews"], ["youtube", "reddit"], ["articles"], ["reddit"], ["youtube", "reviews", "articles"]];
+  const fillAi = () => picks.forEach((list, i) => { if (!document.querySelector(`input[name="ais${i}"]:checked`)) list.forEach(v => pick("ais" + i, v)); });
+  $("nextBtn").addEventListener("click", () => { if (panes[cur()]?.dataset.pane === "ai") fillAi(); }, true);
+  async function toResult() {
+    const ai = panes.findIndex(p => p.dataset.pane === "ai"); await go(ai);
+    fillAi();
+    await go(panes.length - 1); $("nextBtn").click();
+  }
+  $("thGo").addEventListener("click", () => $("thStep").value === "result" ? toResult() : go(Number($("thStep").value)));
+  const aiIdx = panes.findIndex(p => p.dataset.pane === "ai");
+  $("thStep").value = aiIdx; await go(aiIdx);
+}, 300));
+</script>
 </body>
 </html>

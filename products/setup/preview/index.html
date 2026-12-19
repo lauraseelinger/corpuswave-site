@@ -528,7 +528,14 @@
             <div id="b2cRows"></div>
             <button class="linkbtn addrow" type="button" id="addB2C">+ Add another persona</button>
           </div>
-          <div class="tip"><span class="tip-label">why this matters</span>Every search in your research kit is built from these. "Facilities director at a distribution company" finds real conversations, while "businesses" finds noise.</div>
+          <div class="tip"><span class="tip-label">make it specific</span>
+            <div class="specific">
+              <span class="bad">homeowners</span><span class="arrow" aria-hidden="true">→</span><span>first-time homeowners with an old roof</span>
+              <span class="bad">parents</span><span class="arrow" aria-hidden="true">→</span><span>parents of a toddler with a dairy allergy</span>
+              <span class="bad">pet owners</span><span class="arrow" aria-hidden="true">→</span><span>dog owners whose senior dog is slowing down</span>
+              <span class="bad">brides</span><span class="arrow" aria-hidden="true">→</span><span>couples planning a backyard wedding on a budget</span>
+            </div>
+            <p class="muted" style="margin:8px 0 0">A broad label pulls in everyone who uses the word. A specific one finds the people who are actually shopping.</p></div>
         </div>
       </section>
 
@@ -861,7 +868,7 @@ function setupBuyersPane() {
   $("segB2B").hidden = true;   // B2B version ships separately
   $("segB2C").hidden = false;
   $("buyersTitle").textContent = "Who are your buyer personas?";
-  $("buyersHelper").textContent = "\"Homeowners\" is too broad to search. \"First-time homeowners with an old roof\" finds real conversations.";
+  $("buyersHelper").textContent = "This step tells the tool who to look for. Every persona you add becomes its own set of searches, so be specific. Say who they are, what's going on in their life and what sends them looking for what you sell. The more descriptive you are here, the better your research kit finds the conversations your buyers are actually having.";
   document.querySelectorAll("#segB2B .seg-h, #segB2C .seg-h").forEach(h => { h.hidden = true; });
 }
 function fillSegSelects() {

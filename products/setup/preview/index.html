@@ -180,6 +180,19 @@
   .tip { margin-top: 18px; padding: 12px 16px; border: 1.5px dashed var(--ink); border-radius: 12px; font-size: 13.5px; text-align: left; }
   .tip ul { margin: 2px 0 0; padding-left: 18px; }
   .tip-label { display: block; font: italic 800 13px var(--sub); text-transform: lowercase; margin-bottom: 2px; }
+  .tip ul.checks { list-style: none; padding: 0; margin: 6px 0 0; }
+  .tip ul.checks li { position: relative; padding-left: 26px; margin-bottom: 7px; line-height: 1.45; }
+  .tip ul.checks li:last-child { margin-bottom: 0; }
+  .tip ul.checks li::before { content: ""; position: absolute; left: 0; top: 1px; width: 17px; height: 17px; border-radius: 50%; background: var(--rust); }
+  .tip ul.checks li::after { content: ""; position: absolute; left: 6px; top: 4px; width: 4px; height: 8px; border: solid var(--rust-ink); border-width: 0 2px 2px 0; transform: rotate(45deg); }
+  .pexamples { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; margin-top: 14px; text-align: left; }
+  .pex { padding: 12px 14px; border-radius: 12px; background: var(--surface-2); font-size: 13px; }
+  .pex-h { margin: 0 0 8px; font: italic 800 13px var(--sub); text-transform: lowercase; }
+  .pex dl { margin: 0; }
+  .pex dt { font-weight: 600; color: var(--ink); }
+  .pex dd { margin: 2px 0 10px; color: var(--muted); }
+  .pex dd:last-child { margin-bottom: 0; }
+  @media (max-width: 640px) { .pexamples { grid-template-columns: minmax(0, 1fr); } }
   .eg { display: inline-block; padding: 0 7px; border-radius: 5px; background: var(--surface); border: 1px solid var(--line); font-size: 12.5px; }
   .kinds { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 8px; margin-top: 24px; text-align: left; }
   .kind { padding: 10px 12px; border: 1px solid var(--ink); border-radius: 10px; font-size: 13.5px; line-height: 1.4; background: var(--surface); }
@@ -508,6 +521,7 @@
         <p class="helper">Examples from here on use a roofing company. Swap in your own.</p>
         <div class="video" data-video="sells" hidden></div>
         <input class="under" type="text" id="sells" placeholder="e.g. Residential roof replacement and repair">
+        <div class="tip"><span class="tip-label">keep it simple</span><ul class="checks"><li>Say it the way you'd explain it to a neighbor.</li><li>Name the product or service, not your tagline or mission.</li><li>If you have separate offerings, run each one through the tool on its own.</li></ul></div>
       </section>
 
       <section class="pane" data-pane="buyers" data-section="Your buyers" hidden>
@@ -528,14 +542,8 @@
             <div id="b2cRows"></div>
             <button class="linkbtn addrow" type="button" id="addB2C">+ Add another persona</button>
           </div>
-          <div class="tip"><span class="tip-label">make it specific</span>
-            <div class="specific">
-              <span class="bad">homeowners</span><span class="arrow" aria-hidden="true">→</span><span>first-time homeowners with an old roof</span>
-              <span class="bad">parents</span><span class="arrow" aria-hidden="true">→</span><span>parents of a toddler with a dairy allergy</span>
-              <span class="bad">pet owners</span><span class="arrow" aria-hidden="true">→</span><span>dog owners whose senior dog is slowing down</span>
-              <span class="bad">brides</span><span class="arrow" aria-hidden="true">→</span><span>couples planning a backyard wedding on a budget</span>
-            </div>
-            <p class="muted" style="margin:8px 0 0">A broad label pulls in everyone who uses the word. A specific one finds the people who are actually shopping.</p></div>
+          <div class="tip"><span class="tip-label">make it specific</span><ul class="checks"><li>In the first box, say who they are plus one detail that sets them apart.</li><li>In the second box, say what's happening that sends them looking for you.</li><li>Use one row per type of buyer and add as many as you sell to.</li><li>A broad label pulls in everyone who uses the word. A specific one finds the people who are shopping.</li></ul></div>
+          <div class="pexamples"><div class="pex"><p class="pex-h">if you're a roofing company</p><dl><dt>First-time homeowners with an old roof</dt><dd>A leak showed up after a storm</dd><dt>Homeowners getting ready to sell</dt><dd>The home inspection flagged the roof</dd></dl></div><div class="pex"><p class="pex-h">if you're a local hair salon</p><dl><dt>Brides with a wedding coming up</dt><dd>Need a stylist for the day and a trial run first</dd><dt>People with curly hair who keep getting bad cuts</dt><dd>Want a stylist who actually knows curls</dd></dl></div><div class="pex"><p class="pex-h">if you're a local law firm</p><dl><dt>Adult children of an aging parent</dt><dd>Mom's health changed and there's no will or power of attorney</dd><dt>New parents</dt><dd>Just realized there's no plan for who would raise their kids</dd></dl></div></div>
         </div>
       </section>
 
@@ -547,11 +555,9 @@
         <div class="fields">
           <div class="grid2">
             <div><label class="f" for="category">Your category</label><input type="text" id="category" placeholder="e.g. roof replacement"></div>
-            <div><label class="f" for="place">Where <span class="muted">(optional)</span></label><input type="text" id="place" placeholder="e.g. Denver, or leave blank" aria-describedby="placeHint"><p class="field-hint" id="placeHint">Add a city or region if you serve one or you're a destination. Leave it blank if you sell nationally.</p></div>
+            <div><label class="f" for="place">Where <span class="muted">(optional)</span></label><input type="text" id="place" placeholder="e.g. Denver, or leave blank"></div>
           </div>
-          <div class="tip"><span class="tip-label">tip</span><ul>
-            <li>Skip your brand name. Try <span class="eg">roof replacement</span> or <span class="eg">gluten-free bread</span>.</li>
-          </ul></div>
+          <div class="tip"><span class="tip-label">tip</span><ul class="checks"><li>Use the words a buyer would type, like <span class="eg">roof replacement</span> or <span class="eg">gluten-free bread</span>.</li><li>Skip your brand name and industry jargon.</li><li>Keep it to two or three words, because longer phrases match fewer threads.</li><li>Add a city only if buyers need someone local. If you sell nationally, leave it blank.</li></ul></div>
         </div>
       </section>
 
@@ -567,14 +573,7 @@
           <div class="kind"><span class="kind-label">Worried</span>will insurance cover hail damage</div>
           <div class="kind"><span class="kind-label">Stuck</span>roof only leaks in heavy rain</div>
         </div>
-        <p class="callout">Use proven questions and documented pain points buyers have raised about what you sell.</p>
-        <div class="tip"><span class="tip-label">make it specific</span>
-          <div class="specific">
-            <span class="bad">pricing</span><span class="arrow" aria-hidden="true">→</span><span>roof replacement cost for a 2,000 sq ft house</span>
-            <span class="bad">maintenance</span><span class="arrow" aria-hidden="true">→</span><span>how often should I get my roof inspected</span>
-          </div>
-          <p class="muted" style="margin:8px 0 0">Find them in sales calls, inquiry emails and reviews. These questions become the foundation of your prompt list, so the more real they are, the better your audit.</p>
-        </div>
+        <div class="tip"><span class="tip-label">make it specific</span><ul class="checks"><li>Write it the way a buyer types it, not the way your team talks about it.</li><li>Add the detail that makes it real: <span class="eg">roof replacement cost for a 2,000 sq ft house</span>, not <span class="eg">pricing</span>.</li><li>Pull them from sales calls, inquiry emails and reviews, and mix the four kinds above.</li><li>Each question runs through all three checks next, so real questions get you real results.</li></ul></div>
         <div class="fields" id="problems"></div>
         <button class="linkbtn addrow" type="button" id="addQ">+ Add another question</button>
       </section>
@@ -588,7 +587,7 @@
           <div><p class="cg-h skip">Skip it</p><ul><li>Careers, salaries, school or job advice</li><li>Professionals talking shop with each other</li><li>Businesses or contractors posting instead of customers</li><li>Vendors promoting themselves</li></ul></div>
         </div>
         <div class="video" data-video="reddit" hidden></div>
-        <p class="mustread"><span aria-hidden="true">!</span>Count only threads where someone is buying, researching or comparing. Skip everything else, even when it mentions your category.</p>
+        <div class="tip"><span class="tip-label">before you count</span><ul class="checks"><li>Each link already searches Reddit for the past year, so open it and read the titles.</li><li>If a title is unclear, open the thread. The first post tells you if someone is shopping.</li><li>Note the r/ names that keep showing up, because you'll need them at the bottom of this step.</li><li>None is a real answer. It means your buyers ask somewhere else, and the next two checks show where.</li></ul></div>
         <div class="fields" id="threadRows"></div>
         <div class="followup f-yes" id="commFound" hidden>
           <b>Reddit is a yes</b>
@@ -636,12 +635,7 @@
                 <div class="df-row"><b>How long should a new roof last?</b><span><i class="dot qu"></i>Quora · 15+ answers · 4 months ago</span></div>
                 <p class="df-more">See more ›</p>
               </div>
-              <ul class="lf-tips">
-                <li>Scroll past the ads, AI Overview, videos and People also ask. It usually sits near the bottom of page 1.</li>
-                <li>It has its own heading, "Discussions and forums," and lists several threads with comment or answer counts.</li>
-                <li>A single Reddit link in the regular results doesn't count. That's a normal search result.</li>
-                <li>Google only shows the box when it thinks people's experiences answer the question better than articles, so no box is an answer too.</li>
-              </ul>
+              <div class="tip"><span class="tip-label">what to look for</span><ul class="checks"><li>Scroll past the ads, AI Overview, videos and People also ask. The box is usually near the bottom of page 1.</li><li>Look for the heading "Discussions and forums" with several threads listed under it.</li><li>One Reddit link in the regular results doesn't count.</li><li>No box is an answer too. Google only shows it when people's experiences answer the question better than articles do.</li></ul></div>
             </div>
           </div>
         </div>
@@ -699,8 +693,9 @@
               <ul class="sg-tips"><li>Source cards sit beside the overview, or below it on a phone. Click <b>Show all</b> to see every one.</li><li>Small labels or link icons after a sentence show where that line came from.</li></ul>
             </div>
           </div>
-          <p class="sg-foot">Tick the kind of site (Reddit, YouTube, a review site), not each page. Both tools change their layouts often, so these show the general look.</p>
+          <p class="sg-foot">Both tools change their layouts often, so these show the general look.</p>
         </details>
+        <div class="tip"><span class="tip-label">while you check</span><ul class="checks"><li>Use the buttons, because they open a clean session that shows what a new buyer sees.</li><li>Check ChatGPT and Google for every question, since they don't always cite the same sources.</li><li>Tick the kind of site (Reddit, YouTube, a review site), not each page.</li><li>If an answer shows no sources, tick "No sources shown" and move on.</li></ul></div>
         <div class="fields" id="aiRows"></div>
       </section>
 
@@ -710,6 +705,7 @@
         <p class="helper">A sentence or two about where this fits in your strategy.</p>
         <div class="video" data-video="goal" hidden></div>
         <div class="fields"><textarea id="goal" aria-label="What you want this to help you do"></textarea></div>
+        <div class="tip"><span class="tip-label">what helps</span><ul class="checks"><li>Say what you'll use the research for: planning content, briefing an agency, rewriting your FAQ page.</li><li>Mention anything you've already tried.</li><li>A sentence or two is plenty.</li></ul></div>
       </section>
 
       <section class="pane" data-pane="gate" data-section="Almost done" hidden>

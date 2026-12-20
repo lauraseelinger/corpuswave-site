@@ -185,6 +185,7 @@
   .tip ul.ticons li:last-child { margin-bottom: 0; }
   .tip ul.ticons svg { flex: none; width: 18px; height: 18px; margin-top: 1px; fill: none; stroke: var(--rust); stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
   .pex-h { display: flex; align-items: center; gap: 8px; }
+  .multi input + input { margin-top: 8px; }
   .pex-title { margin: 22px 0 0; font: italic 800 14px var(--sub); text-transform: lowercase; color: var(--rust); text-align: left; }
   .pexamples { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; margin-top: 8px; text-align: left; }
   .pex { padding: 12px 14px; border-radius: 12px; background: var(--surface-2); font-size: 13px; }
@@ -553,13 +554,13 @@
       <section class="pane" data-pane="market" data-section="Your brand" hidden>
         <p class="kicker">your brand</p>
         <h2 tabindex="-1">How would a buyer describe what you sell?</h2>
-        <p class="helper">These words get added to every search so the results stay about your market.</p>
+        <p class="helper">Your first category and area get added to every search so the results stay about your market. Each one you add after that gets its own searches in your research kit.</p>
         <div class="video" data-video="market" hidden></div>
-        <div class="tip"><span class="tip-label">tip</span><ul class="ticons"><li><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20.5 20.5L16 16"/></svg><span>Use the words a buyer would type, like <span class="eg">roof replacement</span>, <span class="eg">hair salon</span> or <span class="eg">personal injury lawyer</span>.</span></li><li><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M5.6 5.6l12.8 12.8"/></svg><span>Skip your brand name and industry jargon.</span></li><li><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="8" width="19" height="8" rx="1.5"/><path d="M7 8v3M11 8v4M15 8v3M19 8v4"/></svg><span>Keep it to two or three words, because longer phrases match fewer threads.</span></li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.2-7-12a7 7 0 0114 0c0 5.8-7 12-7 12z"/><circle cx="12" cy="9" r="2.5"/></svg><span>Add a city only if buyers need someone local. If you sell nationally, leave it blank.</span></li></ul></div>
+        <div class="tip"><span class="tip-label">tip</span><ul class="ticons"><li><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20.5 20.5L16 16"/></svg><span>Use the words a buyer would type, like <span class="eg">roof replacement</span>, <span class="eg">hair salon</span> or <span class="eg">personal injury lawyer</span>.</span></li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h12M4 12h12M4 18h7"/><path d="M18 14v8M14 18h8"/></svg><span>Add every service you offer and every city or region you serve, one per box.</span></li><li><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="8" width="19" height="8" rx="1.5"/><path d="M7 8v3M11 8v4M15 8v3M19 8v4"/></svg><span>Keep each one to two or three words and skip your brand name, because longer phrases match fewer threads.</span></li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.2-7-12a7 7 0 0114 0c0 5.8-7 12-7 12z"/><circle cx="12" cy="9" r="2.5"/></svg><span>If you sell nationally, leave the areas blank.</span></li></ul></div>
         <div class="fields">
           <div class="grid2">
-            <div><label class="f" for="category">Your category</label><input type="text" id="category" placeholder="e.g. roof replacement"></div>
-            <div><label class="f" for="place">Where <span class="muted">(optional)</span></label><input type="text" id="place" placeholder="e.g. Denver, or leave blank"></div>
+            <div><label class="f" for="category">Your categories</label><div class="multi" id="catList"><input type="text" id="category" data-multi="cat" placeholder="e.g. roof replacement"></div><button class="linkbtn addrow" type="button" data-add="cat">+ Add another category</button></div>
+            <div><label class="f" for="place">Areas you serve <span class="muted">(optional)</span></label><div class="multi" id="placeList"><input type="text" id="place" data-multi="place" placeholder="e.g. Denver, or leave blank"></div><button class="linkbtn addrow" type="button" data-add="place">+ Add another area</button></div>
           </div>
           
         </div>
@@ -923,8 +924,19 @@ function cleanUrl(raw) {
 }
 const roleValue = () => $("role").value === "other" ? val("roleOther") : $("role").value;
 const radio = n => (document.querySelector(`input[name="${n}"]:checked`) || {}).value || "";
-const place = () => val("place");
-const category = () => val("category");
+const multiVals = k => [...document.querySelectorAll(`[data-multi="${k}"]`)].map(x => x.value.trim()).filter(Boolean);
+const place = () => multiVals("place")[0] || "";
+const category = () => multiVals("cat")[0] || "";
+const listText = a => a.length < 2 ? (a[0] || "") : a.slice(0, -1).join(", ") + " and " + a[a.length - 1];
+const MULTI_EG = { cat: ["roof repair", "gutter installation", "skylights", "attic insulation"], place: ["Boulder", "Aurora", "Lakewood", "Fort Collins"] };
+document.addEventListener("click", e => {
+  const b = e.target.closest("[data-add]"); if (!b) return;
+  const k = b.dataset.add, box = $(k === "cat" ? "catList" : "placeList"), n = box.children.length - 1;
+  const inp = document.createElement("input"); inp.type = "text"; inp.dataset.multi = k;
+  inp.placeholder = "e.g. " + MULTI_EG[k][n % MULTI_EG[k].length];
+  inp.setAttribute("aria-label", k === "cat" ? "Another category" : "Another area");
+  box.append(inp); inp.focus();
+});
 /* The anchor is the short term buyers actually write: the place when there is one
    ("Denver"), otherwise the category. Quoted on Reddit, so it stays short. */
 const anchor = () => (place().split(",")[0] || "").trim() || category();
@@ -989,7 +1001,7 @@ function updateChecks() {
   if (noBox) document.querySelectorAll('input[name="forum_sites"]').forEach(x => { x.checked = false; });
 }
 document.addEventListener("input", e => {
-  if (e.target.matches("[data-problem], #place, #category, [data-seg]")) { update(); updateChecks(); }
+  if (e.target.matches("[data-problem], [data-multi], [data-seg]")) { update(); updateChecks(); }
   const m = e.target.id && e.target.id.match(/^cWho(\d+)$/);
   if (m) { const v = e.target.value.trim(); $("cNudge" + m[1]).textContent = v && v.split(/\s+/).length < 2 ? "Add what makes them specific, like their life stage or what just happened that sent them looking." : ""; }
 });
@@ -1071,6 +1083,7 @@ function searchesFor(d) {
   const ai = new Set(d.ai_sources || []), boxSites = d.forum_sites || [];
   const catSub = subs(d.community_name)[0];
   const localSub = subs(d.community_local)[0] || (d.place ? d.place.split(",")[0].replace(/\s+/g, "") : "");
+  const cats = d.categories && d.categories.length ? d.categories : [d.category].filter(Boolean), places = d.places && d.places.length ? d.places : [d.place].filter(Boolean);
   const localGuess = !subs(d.community_local)[0] && !!localSub;
   d.problems.forEach((p, qi) => {
     who = d.question_segments[qi] || "All buyers";
@@ -1083,6 +1096,16 @@ function searchesFor(d) {
     if (ai.has("forums") || boxSites.includes("Quora") || boxSites.includes("A niche forum")) add(p, "Quora answers (runs in Google)", `site:quora.com ${full}`, google(`site:quora.com ${full}`));
   });
   who = "All buyers";
+  cats.slice(1).forEach(c => {
+    const q = ["site:reddit.com", `"${c}"`, places[0] ? places[0].split(",")[0].trim() : "", CAREER_OUT].filter(Boolean).join(" ");
+    add(`(also sell: ${c})`, "Reddit threads about this category from the past year (runs in Google)", q, google(q, true));
+    if (ai.has("reviews")) { const r = [c, places[0] ? places[0].split(",")[0].trim() : "", "reviews"].filter(Boolean).join(" "); add(`(also sell: ${c})`, "Reviews (runs in Google)", r, google(r)); }
+  });
+  places.slice(1).forEach(pl => {
+    const town = pl.split(",")[0].trim(), q = ["site:reddit.com", `"${town}"`, d.category, CAREER_OUT].filter(Boolean).join(" ");
+    add(`(also serve: ${pl})`, "Reddit threads from this area from the past year (runs in Google)", q, google(q, true));
+    add(`(also serve: ${pl})`, "Local Reddit communities (opens Reddit search)", town, `https://www.reddit.com/subreddits/search?q=${enc(town)}`);
+  });
   const cat = [d.category, d.place].filter(Boolean).join(" ");
   if (ai.has("articles")) add("(the articles AI cites)", "Comparison and \"best of\" articles (runs in Google)", `best ${cat}`, google(`best ${cat}`));
   if (ai.has("news")) add("(the coverage AI cites)", "News coverage (Google News)", cat, `https://www.google.com/search?q=${enc(cat)}&tbm=nws`);
@@ -1103,7 +1126,7 @@ function kitSteps(d) {
   ];
 }
 function vaMessage(d) {
-  return `Hi! I've got a research project for you. We're collecting the real conversations our buyers have about ${d.category}${d.place ? " in " + d.place : ""} so we know what they ask, compare and worry about. Our buyers include ${d.segments.map(g => g.label).join(", ")}, and the Searches tab notes which one each search is for.
+  return `Hi! I've got a research project for you. We're collecting the real conversations our buyers have about ${listText(d.categories && d.categories.length ? d.categories : [d.category])}${(d.places && d.places.length ? d.places : [d.place]).filter(Boolean).length ? " in " + listText((d.places && d.places.length ? d.places : [d.place]).filter(Boolean)) : ""} so we know what they ask, compare and worry about. Our buyers include ${d.segments.map(g => g.label).join(", ")}, and the Searches tab notes which one each search is for.
 
 Every search is ready to go in the Searches tab. Click the link in each row (it runs the search for you), then open the threads or posts where someone is buying, researching or comparing, like asking for recommendations, weighing options or describing a problem. Paste the link and the full post with all of its comments into the Capture tab, one row per thread, and add the search ID so we know where it came from. Please don't summarize or trim the comments. They're the most valuable part. Open every reply first, then press Cmd+A and Cmd+C on a Mac (Ctrl+A and Ctrl+C on a PC) and paste the whole page in.
 
@@ -1113,7 +1136,7 @@ const kitName = d => `${(d.company || "corpuswave").replace(/[^a-z0-9]+/gi, "-")
 function downloadKit(d) { XLSX.writeFile(buildKit(d), kitName(d)); }
 function buildKit(d) {
   const wb = XLSX.utils.book_new();
-  const start = [["Corpuswave™ research kit"], [`${d.company} · ${d.category}${d.place ? " in " + d.place : ""}`], [], ["Your personas"], ...d.segments.map(g => [g.type === "b2b" ? `${g.label} · ${g.part}` : `${g.label}${g.moment ? " · when " + g.moment : ""}`]), [], ["How the Searches tab works"], ["Click the link in column D. It runs the search for you, mostly in Google, so you don't need to open Reddit or any other site first. Column F has the search text in case a link doesn't open."], [], ["Copy a whole thread fast"], ["1. Open the thread and click View more comments or Load more replies until every reply shows. Collapsed comments don't copy."], ["2. Select everything with Cmd+A on a Mac or Ctrl+A on a PC."], ["3. Copy with Cmd+C or Ctrl+C and paste it into the captured text column of the Capture tab. Leftover menu text is fine to leave in."], [], ["Who should run it"], ["You, someone on your team or a freelancer. It's methodical, not technical, so anyone careful can do it."], [], ["Steps"], ...kitSteps(d).map((s, i) => [`${i + 1}. ${s}`]), [], ["Message for whoever runs the searches"], ...vaMessage(d).split("\n").map(l => [l]), [], ["Where to look, and why"], ...whereToLook(d).map(s => [`${s.name}${s.tags.length ? ` (${s.tags.join("; ")})` : ""}: ${s.why}`])];
+  const start = [["Corpuswave™ research kit"], [`${d.company} · ${listText(d.categories && d.categories.length ? d.categories : [d.category])}${(d.places && d.places.length ? d.places : [d.place]).filter(Boolean).length ? " in " + listText((d.places && d.places.length ? d.places : [d.place]).filter(Boolean)) : ""}`], [], ["Your personas"], ...d.segments.map(g => [g.type === "b2b" ? `${g.label} · ${g.part}` : `${g.label}${g.moment ? " · when " + g.moment : ""}`]), [], ["How the Searches tab works"], ["Click the link in column D. It runs the search for you, mostly in Google, so you don't need to open Reddit or any other site first. Column F has the search text in case a link doesn't open."], [], ["Copy a whole thread fast"], ["1. Open the thread and click View more comments or Load more replies until every reply shows. Collapsed comments don't copy."], ["2. Select everything with Cmd+A on a Mac or Ctrl+A on a PC."], ["3. Copy with Cmd+C or Ctrl+C and paste it into the captured text column of the Capture tab. Leftover menu text is fine to leave in."], [], ["Who should run it"], ["You, someone on your team or a freelancer. It's methodical, not technical, so anyone careful can do it."], [], ["Steps"], ...kitSteps(d).map((s, i) => [`${i + 1}. ${s}`]), [], ["Message for whoever runs the searches"], ...vaMessage(d).split("\n").map(l => [l]), [], ["Where to look, and why"], ...whereToLook(d).map(s => [`${s.name}${s.tags.length ? ` (${s.tags.join("; ")})` : ""}: ${s.why}`])];
   const ws1 = XLSX.utils.aoa_to_sheet(start); ws1["!cols"] = [{ wch: 120 }];
   const sRows = searchesFor(d);
   const ws2 = XLSX.utils.aoa_to_sheet([["search_id", "who", "buyer question", "run this search", "what you're looking for", "search text (backup if the link doesn't open)", "done"], ...sRows.map(r => [r[0], r[1], r[2], "Open search ↗", r[4], r[5], r[6]])]);
@@ -1233,7 +1256,7 @@ $("betaForm").addEventListener("submit", async e => {
   for (let i = 0; i < N; i++) { const p = val("problem" + i); if (p) { problems.push(p); threads.push(radio("threads" + i)); qsegs.push($("seg" + i).value === "" ? "" : segs[Number($("seg" + i).value)].label); rq.push(redditQuery(p, i)); } }
   const d = {
     source: new URLSearchParams(location.search).get("src") || "", name: val("name"), email: val("email"), company: val("company"),
-    website: cleanUrl(val("website")), role: roleValue(), market: radio("market"), sells: val("sells"), segments: segs, buyers: segs.map(g => g.label).join("; "), question_segments: qsegs, reddit_queries: rq, category: category(), place: place(),
+    website: cleanUrl(val("website")), role: roleValue(), market: radio("market"), sells: val("sells"), segments: segs, buyers: segs.map(g => g.label).join("; "), question_segments: qsegs, reddit_queries: rq, category: category(), place: place(), categories: multiVals("cat"), places: multiVals("place"),
     problems, threads, forums_block: radio("forums_block"), forum_sites: [...document.querySelectorAll('input[name="forum_sites"]:checked')].map(x => x.value),
     community: anyThreads() ? "yes" : radio("community"), community_name: anyThreads() ? val("community_found") : val("community_name"), community_local: anyThreads() ? val("community_local") : val("community_local2"), ai_sources: aiSources(), ai_sources_by_question: askedIdx().map(aiFor), ai_cites: aiSources().includes("reddit") ? "yes" : "no", goal: val("goal"),
     quote_ok: $("quote_ok").checked, consent: $("consent").checked,
@@ -1350,6 +1373,8 @@ window.addEventListener("load", () => setTimeout(async () => {
   set("cWho1", "Homeowners after a storm"); set("cMoment1", "dealing with an insurance claim");
   set("cWho2", "Landlords with a few rentals"); set("cMoment2", "a tenant just reported a leak");
   set("category", "roof replacement"); set("place", "Denver");
+  document.querySelector('[data-add="cat"]').click(); document.querySelector('[data-add="place"]').click();
+  { const c = document.querySelectorAll('[data-multi="cat"]')[1], pl = document.querySelectorAll('[data-multi="place"]')[1]; c.value = "roof repair"; pl.value = "Lakewood"; c.dispatchEvent(new Event("input", { bubbles: true })); pl.dispatchEvent(new Event("input", { bubbles: true })); }
   ["how long does a roof replacement take", "will insurance cover hail damage", "metal roof vs asphalt shingles", "who fixes a roof leak fast for a rental", "how much does a new roof cost"].forEach((q, i) => set("problem" + i, q));
   const who = ["0", "1", "0", "2", ""]; who.forEach((v, i) => { const s = $("seg" + i); if (s) { s.value = v; s.dispatchEvent(new Event("change", { bubbles: true })); } });
   ["3+", "3+", "3+", "3+", "3+"].forEach((v, i) => pick("threads" + i, v));

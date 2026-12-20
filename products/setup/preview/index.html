@@ -704,14 +704,6 @@
         <div class="fields" id="aiRows"></div>
       </section>
 
-      <section class="pane" data-pane="goal" data-section="Almost done" hidden>
-        <p class="kicker">almost done</p>
-        <h2 tabindex="-1">What do you want this to help you do?</h2>
-        <p class="helper">A sentence or two about where this fits in your strategy.</p>
-        <div class="video" data-video="goal" hidden></div>
-        <div class="tip"><span class="tip-label">what helps</span><ul class="ticons"><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 21V4"/><path d="M5 4h12l-2 4 2 4H5"/></svg><span>Say what you'll use the research for: planning content, briefing an agency, rewriting your FAQ page.</span></li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12a9 9 0 103-6.7L3 8"/><path d="M3 3v5h5"/><path d="M12 7v5l3 2"/></svg><span>Mention anything you've already tried.</span></li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h16M4 13h16M4 18h8"/></svg><span>A sentence or two is plenty.</span></li></ul></div>
-        <div class="fields"><textarea id="goal" aria-label="What you want this to help you do"></textarea></div>
-      </section>
 
       <section class="pane" data-pane="gate" data-section="Almost done" hidden>
         <div class="gate">
@@ -721,7 +713,6 @@
           <input type="email" id="email" autocomplete="email" placeholder="you@company.com" style="margin-top:20px; text-align:center">
           <div class="boxes">
             <label><input type="checkbox" id="consent"><span>Email me my research kit.</span></label>
-            <label id="quoteRow"><input type="checkbox" id="quote_ok"><span>You can quote what I want this to help with, with my name and company, as a Corpuswave user. <span class="muted">(optional)</span></span></label>
           </div>
           <p class="fine">I use your answers to send your research kit and to improve the process. I don't sell or share them.</p>
         </div>
@@ -807,7 +798,7 @@ const NEWS_ON = true;             // waitlist signup for the how-to walkthrough 
 const SUBMIT_URL = "";            // Apps Script web app URL; empty = preview mode (nothing is sent)
 const PARSE_SKILL = "the Corpuswave capture skill";  // placeholder name until the skill kit ships
 /* Explainer videos per step. Paste a YouTube link to show it on that step; empty = hidden. */
-const VIDEOS = { name: "", brand: "", sells: "", buyers: "", market: "", questions: "", reddit: "", forums: "", ai: "", goal: "" };
+const VIDEOS = { name: "", brand: "", sells: "", buyers: "", market: "", questions: "", reddit: "", forums: "", ai: "" };
 
 const enc = encodeURIComponent;
 const $ = id => document.getElementById(id);
@@ -1166,7 +1157,6 @@ function setGateMode() {
   $("gateKicker").textContent = b2b ? "B2B version" : "your results are ready";
   $("gateTitle").innerHTML = b2b ? "It's on its way <em>Where should I send early access?</em>" : "Almost there <em>Where should I send your research kit?</em>";
   $("gateHelper").textContent = b2b ? "Corpuswave is built for consumer brands right now. Leave your email and you'll be first in line for the B2B version." : "You'll see your results on the next screen, and a copy with your research kit lands in your inbox.";
-  $("quoteRow").hidden = b2b;
 }
 function show(i) {
   cur = i;
@@ -1259,7 +1249,7 @@ $("betaForm").addEventListener("submit", async e => {
     website: cleanUrl(val("website")), role: roleValue(), market: radio("market"), sells: val("sells"), segments: segs, buyers: segs.map(g => g.label).join("; "), question_segments: qsegs, reddit_queries: rq, category: category(), place: place(), categories: multiVals("cat"), places: multiVals("place"),
     problems, threads, forums_block: radio("forums_block"), forum_sites: [...document.querySelectorAll('input[name="forum_sites"]:checked')].map(x => x.value),
     community: anyThreads() ? "yes" : radio("community"), community_name: anyThreads() ? val("community_found") : val("community_name"), community_local: anyThreads() ? val("community_local") : val("community_local2"), ai_sources: aiSources(), ai_sources_by_question: askedIdx().map(aiFor), ai_cites: aiSources().includes("reddit") ? "yes" : "no", goal: val("goal"),
-    quote_ok: $("quote_ok").checked, consent: $("consent").checked,
+    quote_ok: false, consent: $("consent").checked,
   };
   const { route, aiFlag } = routeFor(threads, d.community, d.ai_cites);
   Object.assign(d, { route, ai_flag: aiFlag });
@@ -1380,7 +1370,6 @@ window.addEventListener("load", () => setTimeout(async () => {
   ["3+", "3+", "3+", "3+", "3+"].forEach((v, i) => pick("threads" + i, v));
   set("community_found", "r/Roofing, r/HomeImprovement"); set("community_local", "r/Denver");
   pick("forums_block", "yes"); pick("forum_sites", "Reddit"); pick("forum_sites", "Quora");
-  set("goal", "Figure out where homeowners research roofers before they call anyone");
   set("email", "maya@sloanslakeroofing.com"); $("consent").checked = true;
   // Jump helper: walk forward/back through the real buttons so every screen's setup runs
   async function go(target) {

@@ -180,14 +180,14 @@
   .tip { margin-top: 18px; padding: 12px 16px; border: 1.5px dashed var(--ink); border-radius: 12px; font-size: 13.5px; text-align: left; }
   .tip ul { margin: 2px 0 0; padding-left: 18px; }
   .tip-label { display: block; font: italic 800 13px var(--sub); text-transform: lowercase; margin-bottom: 2px; }
-  .tip ul.checks { list-style: none; padding: 0; margin: 6px 0 0; }
-  .tip ul.checks li { position: relative; padding-left: 26px; margin-bottom: 7px; line-height: 1.45; }
-  .tip ul.checks li:last-child { margin-bottom: 0; }
-  .tip ul.checks li::before { content: ""; position: absolute; left: 0; top: 1px; width: 17px; height: 17px; border-radius: 50%; background: var(--rust); }
-  .tip ul.checks li::after { content: ""; position: absolute; left: 6px; top: 4px; width: 4px; height: 8px; border: solid var(--rust-ink); border-width: 0 2px 2px 0; transform: rotate(45deg); }
+  .tip ul.ticons { list-style: none; padding: 0; margin: 8px 0 0; }
+  .tip ul.ticons li { display: flex; gap: 10px; align-items: flex-start; margin-bottom: 7px; line-height: 1.45; }
+  .tip ul.ticons li:last-child { margin-bottom: 0; }
+  .tip ul.ticons svg { flex: none; width: 18px; height: 18px; margin-top: 1px; fill: none; stroke: var(--rust); stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+  .pex-h { display: flex; align-items: center; gap: 8px; }
   .pexamples { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; margin-top: 14px; text-align: left; }
   .pex { padding: 12px 14px; border-radius: 12px; background: var(--surface-2); font-size: 13px; }
-  .pex-h { margin: 0 0 8px; font: italic 800 13px var(--sub); text-transform: lowercase; }
+  .pex-h { margin: 0 0 10px; font: italic 800 13px var(--sub); text-transform: lowercase; }
   .pex dl { margin: 0; }
   .pex dt { font-weight: 600; color: var(--ink); }
   .pex dd { margin: 2px 0 10px; color: var(--muted); }
@@ -520,7 +520,7 @@
         <h2 tabindex="-1">What do you sell, in one sentence?</h2>
         <p class="helper">Examples from here on use a roofing company. Swap in your own.</p>
         <div class="video" data-video="sells" hidden></div>
-        <div class="tip"><span class="tip-label">keep it simple</span><ul class="checks"><li>Say it the way you'd explain it to a neighbor.</li><li>Name the product or service, not your tagline or mission.</li><li>If you have separate offerings, run each one through the tool on its own.</li></ul></div>
+        <div class="tip"><span class="tip-label">keep it simple</span><ul class="ticons"><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v11H9l-5 4z"/><path d="M8 9.5h8M8 12.5h5"/></svg><span>Say it the way you'd explain it to a neighbor.</span></li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 7.5L12 3l8.5 4.5v9L12 21l-8.5-4.5z"/><path d="M3.5 7.5L12 12l8.5-4.5M12 12v9"/></svg><span>Name the product or service, not your tagline or mission.</span></li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l9 5-9 5-9-5z"/><path d="M3 13l9 5 9-5"/></svg><span>If you have separate offerings, run each one through the tool on its own.</span></li></ul></div>
         <input class="under" type="text" id="sells" placeholder="e.g. Residential roof replacement and repair">
       </section>
 
@@ -529,8 +529,8 @@
         <h2 tabindex="-1" id="buyersTitle">Who are your buyer personas?</h2>
         <p class="helper" id="buyersHelper"></p>
         <div class="video" data-video="buyers" hidden></div>
-        <div class="tip"><span class="tip-label">make it specific</span><ul class="checks"><li>In the first box, say who they are plus one detail that sets them apart.</li><li>In the second box, say what's happening that sends them looking for you.</li><li>Use one row per type of buyer and add as many as you sell to.</li><li>A broad label pulls in everyone who uses the word. A specific one finds the people who are shopping.</li></ul></div>
-        <div class="pexamples"><div class="pex"><p class="pex-h">if you're a roofing company</p><dl><dt>First-time homeowners with an old roof</dt><dd>A leak showed up after a storm</dd><dt>Homeowners getting ready to sell</dt><dd>The home inspection flagged the roof</dd></dl></div><div class="pex"><p class="pex-h">if you're a local hair salon</p><dl><dt>Brides with a wedding coming up</dt><dd>Need a stylist for the day and a trial run first</dd><dt>People with curly hair who keep getting bad cuts</dt><dd>Want a stylist who actually knows curls</dd></dl></div><div class="pex"><p class="pex-h">if you're a local law firm</p><dl><dt>Adult children of an aging parent</dt><dd>Mom's health changed and there's no will or power of attorney</dd><dt>New parents</dt><dd>Just realized there's no plan for who would raise their kids</dd></dl></div></div>
+        <div class="tip"><span class="tip-label">make it specific</span><ul class="ticons"><li><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1-4.5 4.5-6.5 8-6.5s7 2 8 6.5"/></svg><span>In the first box, say who they are plus one detail that sets them apart.</span></li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13 2L4.5 13.5H12L11 22l8.5-11.5H12z"/></svg><span>In the second box, say what's happening that sends them looking for you.</span></li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h12M4 12h12M4 18h7"/><path d="M18 14v8M14 18h8"/></svg><span>Use one row per type of buyer and add as many as you sell to.</span></li><li><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1"/></svg><span>A broad label pulls in everyone who uses the word. A specific one finds the people who are shopping.</span></li></ul></div>
+        <div class="pexamples"><div class="pex"><p class="pex-h"><span class="icon sm"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11.5L12 4l9 7.5"/><path d="M5.5 10v10h13V10"/><path class="a" d="M10 20v-5h4v5"/></svg></span>if you're a roofing company</p><dl><dt>First-time homeowners with an old roof</dt><dd>A leak showed up after a storm</dd><dt>Homeowners getting ready to sell</dt><dd>The home inspection flagged the roof</dd></dl></div><div class="pex"><p class="pex-h"><span class="icon sm"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="6" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><path class="a" d="M8.2 8.2L20 20M8.2 15.8L20 4"/></svg></span>if you're a local hair salon</p><dl><dt>Brides with a wedding coming up</dt><dd>Need a stylist for the day and a trial run first</dd><dt>People with curly hair who keep getting bad cuts</dt><dd>Want a stylist who actually knows curls</dd></dl></div><div class="pex"><p class="pex-h"><span class="icon sm"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v18M7 21h10"/><path class="a" d="M4 7h16"/><path d="M6 7l-3 6a3 3 0 006 0zM18 7l-3 6a3 3 0 006 0z"/></svg></span>if you're a personal injury firm</p><dl><dt>Drivers hurt in a rear-end crash</dt><dd>The insurance offer doesn't cover their medical bills</dd><dt>Parents whose child was bitten by a neighbor's dog</dt><dd>Don't know who pays for the ER visit</dd></dl></div></div>
         <div class="fields">
           <div id="segB2B" hidden>
             <p class="seg-h">Business buyers</p>
@@ -540,7 +540,7 @@
           </div>
           <div id="segB2C" hidden>
             <p class="seg-h">Consumer buyers</p>
-            <p class="seg-sub">A persona is a specific type of buyer plus the situation that sends them looking for you. List as many as you sell to.</p>
+            
             <div id="b2cRows"></div>
             <button class="linkbtn addrow" type="button" id="addB2C">+ Add another persona</button>
           </div>
@@ -553,7 +553,7 @@
         <h2 tabindex="-1">How would a buyer describe what you sell?</h2>
         <p class="helper">These words get added to every search so the results stay about your market.</p>
         <div class="video" data-video="market" hidden></div>
-        <div class="tip"><span class="tip-label">tip</span><ul class="checks"><li>Use the words a buyer would type, like <span class="eg">roof replacement</span> or <span class="eg">gluten-free bread</span>.</li><li>Skip your brand name and industry jargon.</li><li>Keep it to two or three words, because longer phrases match fewer threads.</li><li>Add a city only if buyers need someone local. If you sell nationally, leave it blank.</li></ul></div>
+        <div class="tip"><span class="tip-label">tip</span><ul class="ticons"><li><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20.5 20.5L16 16"/></svg><span>Use the words a buyer would type, like <span class="eg">roof replacement</span> or <span class="eg">gluten-free bread</span>.</span></li><li><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M5.6 5.6l12.8 12.8"/></svg><span>Skip your brand name and industry jargon.</span></li><li><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="8" width="19" height="8" rx="1.5"/><path d="M7 8v3M11 8v4M15 8v3M19 8v4"/></svg><span>Keep it to two or three words, because longer phrases match fewer threads.</span></li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.2-7-12a7 7 0 0114 0c0 5.8-7 12-7 12z"/><circle cx="12" cy="9" r="2.5"/></svg><span>Add a city only if buyers need someone local. If you sell nationally, leave it blank.</span></li></ul></div>
         <div class="fields">
           <div class="grid2">
             <div><label class="f" for="category">Your category</label><input type="text" id="category" placeholder="e.g. roof replacement"></div>
@@ -575,7 +575,7 @@
           <div class="kind"><span class="kind-label">Worried</span>will insurance cover hail damage</div>
           <div class="kind"><span class="kind-label">Stuck</span>roof only leaks in heavy rain</div>
         </div>
-        <div class="tip"><span class="tip-label">make it specific</span><ul class="checks"><li>Write it the way a buyer types it, not the way your team talks about it.</li><li>Add the detail that makes it real: <span class="eg">roof replacement cost for a 2,000 sq ft house</span>, not <span class="eg">pricing</span>.</li><li>Pull them from sales calls, inquiry emails and reviews, and mix the four kinds above.</li><li>Each question runs through all three checks next, so real questions get you real results.</li></ul></div>
+        <div class="tip"><span class="tip-label">make it specific</span><ul class="ticons"><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v11H9l-5 4z"/><path d="M8 9.5h8M8 12.5h5"/></svg><span>Write it the way a buyer types it, not the way your team talks about it.</span></li><li><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20.5 20.5L16 16M11 8v6M8 11h6"/></svg><span>Add the detail that makes it real: <span class="eg">roof replacement cost for a 2,000 sq ft house</span>, not <span class="eg">pricing</span>.</span></li><li><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3.5 6.5L12 13l8.5-6.5"/></svg><span>Pull them from sales calls, inquiry emails and reviews, and mix the four kinds above.</span></li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17 2l3 3-3 3"/><path d="M4 11V9a4 4 0 014-4h12"/><path d="M7 22l-3-3 3-3"/><path d="M20 13v2a4 4 0 01-4 4H4"/></svg><span>Each question runs through all three checks next, so real questions get you real results.</span></li></ul></div>
         <div class="fields" id="problems"></div>
         <button class="linkbtn addrow" type="button" id="addQ">+ Add another question</button>
       </section>
@@ -589,7 +589,7 @@
           <div><p class="cg-h skip">Skip it</p><ul><li>Careers, salaries, school or job advice</li><li>Professionals talking shop with each other</li><li>Businesses or contractors posting instead of customers</li><li>Vendors promoting themselves</li></ul></div>
         </div>
         <div class="video" data-video="reddit" hidden></div>
-        <div class="tip"><span class="tip-label">before you count</span><ul class="checks"><li>Each link already searches Reddit for the past year, so open it and read the titles.</li><li>If a title is unclear, open the thread. The first post tells you if someone is shopping.</li><li>Note the r/ names that keep showing up, because you'll need them at the bottom of this step.</li><li>None is a real answer. It means your buyers ask somewhere else, and the next two checks show where.</li></ul></div>
+        <div class="tip"><span class="tip-label">before you count</span><ul class="ticons"><li><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15" rx="2"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg><span>Each link already searches Reddit for the past year, so open it and read the titles.</span></li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 3h7v7M21 3l-9 9"/><path d="M18 14v5a2 2 0 01-2 2H5a2 2 0 01-2-2V8a2 2 0 012-2h5"/></svg><span>If a title is unclear, open the thread. The first post tells you if someone is shopping.</span></li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20h4L19 9l-4-4L4 16z"/><path d="M13.5 6.5l4 4"/></svg><span>Note the r/ names that keep showing up, because you'll need them at the bottom of this step.</span></li><li><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M15.5 8.5l-2 5-5 2 2-5z"/></svg><span>None is a real answer. It means your buyers ask somewhere else, and the next two checks show where.</span></li></ul></div>
         <div class="fields" id="threadRows"></div>
         <div class="followup f-yes" id="commFound" hidden>
           <b>Reddit is a yes</b>
@@ -637,7 +637,7 @@
                 <div class="df-row"><b>How long should a new roof last?</b><span><i class="dot qu"></i>Quora · 15+ answers · 4 months ago</span></div>
                 <p class="df-more">See more ›</p>
               </div>
-              <div class="tip"><span class="tip-label">what to look for</span><ul class="checks"><li>Scroll past the ads, AI Overview, videos and People also ask. The box is usually near the bottom of page 1.</li><li>Look for the heading "Discussions and forums" with several threads listed under it.</li><li>One Reddit link in the regular results doesn't count.</li><li>No box is an answer too. Google only shows it when people's experiences answer the question better than articles do.</li></ul></div>
+              <div class="tip"><span class="tip-label">what to look for</span><ul class="ticons"><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v15M6 13l6 6 6-6"/></svg><span>Scroll past the ads, AI Overview, videos and People also ask. The box is usually near the bottom of page 1.</span></li><li><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18M7 13h10M7 16.5h7"/></svg><span>Look for the heading "Discussions and forums" with several threads listed under it.</span></li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M11 6.5l1.5-1.5a4 4 0 015.7 5.7L16.7 12M13 17.5L11.5 19a4 4 0 01-5.7-5.7L7.3 12"/><path d="M3 3l18 18"/></svg><span>One Reddit link in the regular results doesn't count.</span></li><li><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="2" stroke-dasharray="3 3"/></svg><span>No box is an answer too. Google only shows it when people's experiences answer the question better than articles do.</span></li></ul></div>
             </div>
           </div>
         </div>
@@ -697,7 +697,7 @@
           </div>
           <p class="sg-foot">Both tools change their layouts often, so these show the general look.</p>
         </details>
-        <div class="tip"><span class="tip-label">while you check</span><ul class="checks"><li>Use the buttons, because they open a clean session that shows what a new buyer sees.</li><li>Check ChatGPT and Google for every question, since they don't always cite the same sources.</li><li>Tick the kind of site (Reddit, YouTube, a review site), not each page.</li><li>If an answer shows no sources, tick "No sources shown" and move on.</li></ul></div>
+        <div class="tip"><span class="tip-label">while you check</span><ul class="ticons"><li><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="10.5" width="14" height="10" rx="2"/><path d="M8 10.5V7.5a4 4 0 018 0v3"/></svg><span>Use the buttons, because they open a clean session that shows what a new buyer sees.</span></li><li><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="7.5" height="16" rx="1.5"/><rect x="13.5" y="4" width="7.5" height="16" rx="1.5"/></svg><span>Check ChatGPT and Google for every question, since they don't always cite the same sources.</span></li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12V4h8l10 10-7 7z"/><circle cx="7.5" cy="8.5" r="1.3"/></svg><span>Tick the kind of site (Reddit, YouTube, a review site), not each page.</span></li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"/></svg><span>If an answer shows no sources, tick "No sources shown" and move on.</span></li></ul></div>
         <div class="fields" id="aiRows"></div>
       </section>
 
@@ -706,7 +706,7 @@
         <h2 tabindex="-1">What do you want this to help you do?</h2>
         <p class="helper">A sentence or two about where this fits in your strategy.</p>
         <div class="video" data-video="goal" hidden></div>
-        <div class="tip"><span class="tip-label">what helps</span><ul class="checks"><li>Say what you'll use the research for: planning content, briefing an agency, rewriting your FAQ page.</li><li>Mention anything you've already tried.</li><li>A sentence or two is plenty.</li></ul></div>
+        <div class="tip"><span class="tip-label">what helps</span><ul class="ticons"><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 21V4"/><path d="M5 4h12l-2 4 2 4H5"/></svg><span>Say what you'll use the research for: planning content, briefing an agency, rewriting your FAQ page.</span></li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12a9 9 0 103-6.7L3 8"/><path d="M3 3v5h5"/><path d="M12 7v5l3 2"/></svg><span>Mention anything you've already tried.</span></li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h16M4 13h16M4 18h8"/></svg><span>A sentence or two is plenty.</span></li></ul></div>
         <div class="fields"><textarea id="goal" aria-label="What you want this to help you do"></textarea></div>
       </section>
 
@@ -866,7 +866,7 @@ function setupBuyersPane() {
   $("segB2B").hidden = true;   // B2B version ships separately
   $("segB2C").hidden = false;
   $("buyersTitle").textContent = "Who are your buyer personas?";
-  $("buyersHelper").textContent = "This step tells the tool who to look for. Every persona you add gets its own community search, so be specific. Say who they are, what's going on in their life and what sends them looking for what you sell. The more descriptive you are here, the better your research kit finds the conversations your buyers are actually having.";
+  $("buyersHelper").textContent = "This step tells the tool who to look for. Each persona you add gets its own community search.";
   document.querySelectorAll("#segB2B .seg-h, #segB2C .seg-h").forEach(h => { h.hidden = true; });
 }
 function fillSegSelects() {

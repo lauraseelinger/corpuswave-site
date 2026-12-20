@@ -325,6 +325,7 @@
   .gate .boxes label { display: flex; gap: 10px; align-items: flex-start; margin-top: 10px; cursor: pointer; font-size: 13.5px; }
   .gate .boxes input { margin-top: 4px; accent-color: var(--rust); width: 16px; height: 16px; flex: none; }
   .fine { font-size: 12px; color: var(--muted); margin-top: 14px; }
+  .fine a { color: inherit; text-decoration: underline; text-underline-offset: 2px; }
 
   /* Processing */
   .processing { max-width: 520px; margin: clamp(60px, 14vh, 140px) auto 0; text-align: center; }
@@ -713,8 +714,9 @@
           <input type="email" id="email" autocomplete="email" placeholder="you@company.com" style="margin-top:20px; text-align:center">
           <div class="boxes">
             <label><input type="checkbox" id="consent"><span>Email me my research kit.</span></label>
+            <label><input type="checkbox" id="marketing_ok"><span>Also send me marketing emails from LSX Partners about AI visibility and marketing for small businesses. Unsubscribe anytime. <span class="muted">(optional)</span></span></label>
           </div>
-          <p class="fine">I use your answers to send your research kit and to improve the process. I don't sell or share them.</p>
+          <p class="fine">Corpuswave is made by LSX Partners. I use your answers to send your research kit and improve the tool, and I don't sell or share them. <a href="/privacy/" target="_blank" rel="noopener">Privacy policy</a></p>
         </div>
       </section>
     </form>
@@ -782,6 +784,7 @@
         <label for="newsEmail">Join the waitlist and it comes straight to your inbox.</label>
         <div class="news-row"><input type="email" id="newsEmail" placeholder="you@company.com" autocomplete="email"><button type="submit">Join the waitlist</button></div>
         <p class="news-msg" id="newsMsg" aria-live="polite"></p>
+        <p class="fine">Waitlist emails come from Laura Seelinger at LSX Partners. <a href="/privacy/" target="_blank" rel="noopener">Privacy policy</a></p>
       </form>
     </section>
 
@@ -1249,7 +1252,7 @@ $("betaForm").addEventListener("submit", async e => {
     website: cleanUrl(val("website")), role: roleValue(), market: radio("market"), sells: val("sells"), segments: segs, buyers: segs.map(g => g.label).join("; "), question_segments: qsegs, reddit_queries: rq, category: category(), place: place(), categories: multiVals("cat"), places: multiVals("place"),
     problems, threads, forums_block: radio("forums_block"), forum_sites: [...document.querySelectorAll('input[name="forum_sites"]:checked')].map(x => x.value),
     community: anyThreads() ? "yes" : radio("community"), community_name: anyThreads() ? val("community_found") : val("community_name"), community_local: anyThreads() ? val("community_local") : val("community_local2"), ai_sources: aiSources(), ai_sources_by_question: askedIdx().map(aiFor), ai_cites: aiSources().includes("reddit") ? "yes" : "no", goal: val("goal"),
-    quote_ok: false, consent: $("consent").checked,
+    quote_ok: false, consent: $("consent").checked, marketing_ok: $("marketing_ok").checked,
   };
   const { route, aiFlag } = routeFor(threads, d.community, d.ai_cites);
   Object.assign(d, { route, ai_flag: aiFlag });

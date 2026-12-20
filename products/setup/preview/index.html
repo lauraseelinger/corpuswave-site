@@ -520,8 +520,8 @@
         <h2 tabindex="-1">What do you sell, in one sentence?</h2>
         <p class="helper">Examples from here on use a roofing company. Swap in your own.</p>
         <div class="video" data-video="sells" hidden></div>
-        <input class="under" type="text" id="sells" placeholder="e.g. Residential roof replacement and repair">
         <div class="tip"><span class="tip-label">keep it simple</span><ul class="checks"><li>Say it the way you'd explain it to a neighbor.</li><li>Name the product or service, not your tagline or mission.</li><li>If you have separate offerings, run each one through the tool on its own.</li></ul></div>
+        <input class="under" type="text" id="sells" placeholder="e.g. Residential roof replacement and repair">
       </section>
 
       <section class="pane" data-pane="buyers" data-section="Your buyers" hidden>
@@ -529,6 +529,8 @@
         <h2 tabindex="-1" id="buyersTitle">Who are your buyer personas?</h2>
         <p class="helper" id="buyersHelper"></p>
         <div class="video" data-video="buyers" hidden></div>
+        <div class="tip"><span class="tip-label">make it specific</span><ul class="checks"><li>In the first box, say who they are plus one detail that sets them apart.</li><li>In the second box, say what's happening that sends them looking for you.</li><li>Use one row per type of buyer and add as many as you sell to.</li><li>A broad label pulls in everyone who uses the word. A specific one finds the people who are shopping.</li></ul></div>
+        <div class="pexamples"><div class="pex"><p class="pex-h">if you're a roofing company</p><dl><dt>First-time homeowners with an old roof</dt><dd>A leak showed up after a storm</dd><dt>Homeowners getting ready to sell</dt><dd>The home inspection flagged the roof</dd></dl></div><div class="pex"><p class="pex-h">if you're a local hair salon</p><dl><dt>Brides with a wedding coming up</dt><dd>Need a stylist for the day and a trial run first</dd><dt>People with curly hair who keep getting bad cuts</dt><dd>Want a stylist who actually knows curls</dd></dl></div><div class="pex"><p class="pex-h">if you're a local law firm</p><dl><dt>Adult children of an aging parent</dt><dd>Mom's health changed and there's no will or power of attorney</dd><dt>New parents</dt><dd>Just realized there's no plan for who would raise their kids</dd></dl></div></div>
         <div class="fields">
           <div id="segB2B" hidden>
             <p class="seg-h">Business buyers</p>
@@ -542,8 +544,7 @@
             <div id="b2cRows"></div>
             <button class="linkbtn addrow" type="button" id="addB2C">+ Add another persona</button>
           </div>
-          <div class="tip"><span class="tip-label">make it specific</span><ul class="checks"><li>In the first box, say who they are plus one detail that sets them apart.</li><li>In the second box, say what's happening that sends them looking for you.</li><li>Use one row per type of buyer and add as many as you sell to.</li><li>A broad label pulls in everyone who uses the word. A specific one finds the people who are shopping.</li></ul></div>
-          <div class="pexamples"><div class="pex"><p class="pex-h">if you're a roofing company</p><dl><dt>First-time homeowners with an old roof</dt><dd>A leak showed up after a storm</dd><dt>Homeowners getting ready to sell</dt><dd>The home inspection flagged the roof</dd></dl></div><div class="pex"><p class="pex-h">if you're a local hair salon</p><dl><dt>Brides with a wedding coming up</dt><dd>Need a stylist for the day and a trial run first</dd><dt>People with curly hair who keep getting bad cuts</dt><dd>Want a stylist who actually knows curls</dd></dl></div><div class="pex"><p class="pex-h">if you're a local law firm</p><dl><dt>Adult children of an aging parent</dt><dd>Mom's health changed and there's no will or power of attorney</dd><dt>New parents</dt><dd>Just realized there's no plan for who would raise their kids</dd></dl></div></div>
+          
         </div>
       </section>
 
@@ -552,12 +553,13 @@
         <h2 tabindex="-1">How would a buyer describe what you sell?</h2>
         <p class="helper">These words get added to every search so the results stay about your market.</p>
         <div class="video" data-video="market" hidden></div>
+        <div class="tip"><span class="tip-label">tip</span><ul class="checks"><li>Use the words a buyer would type, like <span class="eg">roof replacement</span> or <span class="eg">gluten-free bread</span>.</li><li>Skip your brand name and industry jargon.</li><li>Keep it to two or three words, because longer phrases match fewer threads.</li><li>Add a city only if buyers need someone local. If you sell nationally, leave it blank.</li></ul></div>
         <div class="fields">
           <div class="grid2">
             <div><label class="f" for="category">Your category</label><input type="text" id="category" placeholder="e.g. roof replacement"></div>
             <div><label class="f" for="place">Where <span class="muted">(optional)</span></label><input type="text" id="place" placeholder="e.g. Denver, or leave blank"></div>
           </div>
-          <div class="tip"><span class="tip-label">tip</span><ul class="checks"><li>Use the words a buyer would type, like <span class="eg">roof replacement</span> or <span class="eg">gluten-free bread</span>.</li><li>Skip your brand name and industry jargon.</li><li>Keep it to two or three words, because longer phrases match fewer threads.</li><li>Add a city only if buyers need someone local. If you sell nationally, leave it blank.</li></ul></div>
+          
         </div>
       </section>
 
@@ -704,8 +706,8 @@
         <h2 tabindex="-1">What do you want this to help you do?</h2>
         <p class="helper">A sentence or two about where this fits in your strategy.</p>
         <div class="video" data-video="goal" hidden></div>
-        <div class="fields"><textarea id="goal" aria-label="What you want this to help you do"></textarea></div>
         <div class="tip"><span class="tip-label">what helps</span><ul class="checks"><li>Say what you'll use the research for: planning content, briefing an agency, rewriting your FAQ page.</li><li>Mention anything you've already tried.</li><li>A sentence or two is plenty.</li></ul></div>
+        <div class="fields"><textarea id="goal" aria-label="What you want this to help you do"></textarea></div>
       </section>
 
       <section class="pane" data-pane="gate" data-section="Almost done" hidden>
@@ -864,7 +866,7 @@ function setupBuyersPane() {
   $("segB2B").hidden = true;   // B2B version ships separately
   $("segB2C").hidden = false;
   $("buyersTitle").textContent = "Who are your buyer personas?";
-  $("buyersHelper").textContent = "This step tells the tool who to look for. Every persona you add becomes its own set of searches, so be specific. Say who they are, what's going on in their life and what sends them looking for what you sell. The more descriptive you are here, the better your research kit finds the conversations your buyers are actually having.";
+  $("buyersHelper").textContent = "This step tells the tool who to look for. Every persona you add gets its own community search, so be specific. Say who they are, what's going on in their life and what sends them looking for what you sell. The more descriptive you are here, the better your research kit finds the conversations your buyers are actually having.";
   document.querySelectorAll("#segB2B .seg-h, #segB2C .seg-h").forEach(h => { h.hidden = true; });
 }
 function fillSegSelects() {
